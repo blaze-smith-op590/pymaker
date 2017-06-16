@@ -17,8 +17,8 @@
 
 import json
 
-from contracts.Address import Address
-from contracts.token.ERC20Token import ERC20Token
+from api.Address import Address
+from api.token.ERC20Token import ERC20Token
 
 
 class Config:
