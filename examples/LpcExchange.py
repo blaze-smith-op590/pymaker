@@ -21,7 +21,6 @@ from web3 import HTTPProvider
 from web3 import Web3
 
 from api.Address import Address
-from api.Ray import Ray
 from api.Wad import Wad
 from api.sai.Lpc import Lpc
 from api.sai.Tub import Tub
