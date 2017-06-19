@@ -34,4 +34,4 @@ class Opportunity:
         return pformat(vars(self))
 
     def __repr__(self):
-        return f"\n<{str(self.conversions)}> with total_rate={self.total_rate()}"
+        return f"Opportunity via <{str(self.conversions)}> with total_rate={self.total_rate()}"
