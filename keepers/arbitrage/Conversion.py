@@ -28,8 +28,8 @@ class Conversion:
         self.from_currency = from_currency
         self.to_currency = to_currency
         self.rate = rate
-        self.min_amount = min_amount #in `from_currency`
-        self.max_amount = max_amount #in `from_currency`
+        self.min_amount = min_amount
+        self.max_amount = max_amount
         self.method = method
 
     def perform(self, from_amount):
@@ -39,4 +39,5 @@ class Conversion:
         return pformat(vars(self))
 
     def __repr__(self):
-        return f"[{self.from_currency}->{self.to_currency} @{self.rate} by {self.method}]"
+        return f"[{self.from_currency}->{self.to_currency} @{self.rate} by {self.method} " \
+               f"(min={self.min_amount} {self.from_currency}, max={self.max_amount} {self.from_currency})]"
