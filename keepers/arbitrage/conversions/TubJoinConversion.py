@@ -36,13 +36,4 @@ class TubJoinConversion(Conversion):
         return f"tub.join('{self.from_amount}')"
 
     def execute(self):
-        join_result = self.tub.join(self.from_amount)
-        if join_result:
-            our_address = Address(self.tub.web3.eth.defaultAccount)
-            eth_transfer_on_bust = next(filter(lambda transfer: transfer.token_address == self.tub.gem() and transfer.from_address == our_address, join_result.transfers))
-            skr_transfer_on_bust = next(filter(lambda transfer: transfer.token_address == self.tub.skr() and transfer.to_address == our_address, join_result.transfers))
-            print(f"  Join was successful, exchanged {eth_transfer_on_bust.value} ETH to {skr_transfer_on_bust.value} SKR")
-            return join_result
-        else:
-            print(f"  Join failed!")
-            return None
+        return self.tub.join(self.from_amount)
