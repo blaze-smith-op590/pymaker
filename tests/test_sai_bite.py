@@ -30,7 +30,7 @@ class TestSaiBite:
     def setup_keeper(sai: SaiDeployment):
         # for Keeper
         keeper = SaiBite.__new__(SaiBite)
-        keeper.web3 = Web3(EthereumTesterProvider())
+        keeper.web3 = sai.web3
         keeper.web3.eth.defaultAccount = keeper.web3.eth.accounts[0]
         keeper.our_address = Address(keeper.web3.eth.defaultAccount)
         keeper.chain = 'unittest'
